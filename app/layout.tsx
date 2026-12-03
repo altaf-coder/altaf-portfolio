@@ -1,80 +1,60 @@
 import type { Metadata } from "next";
-import {
-  DM_Sans,
-  Instrument_Serif,
-  JetBrains_Mono,
-  Syne,
-} from "next/font/google";
-import { ThemeProvider } from "next-themes";
-import "./globals.css";
-import Navigation from "@/components/Navigation";
-import "react-vertical-timeline-component/style.min.css";
+import { Inter, Playfair_Display } from "next/font/google";
 import { Toaster } from "sonner";
+import { site } from "@/lib/data";
+import { CursorLight } from "@/components/site/cursor-light";
+import "./globals.css";
 
-const syne = Syne({
-  variable: "--font-heading",
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-inter",
+  display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-accent",
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400"],
   style: ["normal", "italic"],
-});
-
-const dmSans = DM_Sans({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-code",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  variable: "--font-playfair",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Altaf - Full-Stack Engineer | Web & Mobile Development",
-  description:
-    "Full-Stack Engineer specializing in React, Next.js, React Native, and DevOps. Building scalable web and mobile applications with modern technologies. Based in Lahore, Pakistan.",
+  metadataBase: new URL("https://altaf.dev"),
+  title: {
+    default: `${site.name} — ${site.role}`,
+    template: `%s · ${site.name}`,
+  },
+  description: site.valueProp,
   keywords: [
-    "Full-Stack Developer",
-    "React Developer",
+    "Muhammad Altaf",
+    "Full Stack Developer",
     "Next.js",
-    "React Native",
-    "Node.js",
-    "DevOps",
-    "Kubernetes",
-    "Docker",
+    "TypeScript",
     "PostgreSQL",
-    "Web Development",
-    "Mobile App Development",
+    "SaaS",
+    "Open to work",
   ],
-  authors: [{ name: "Altaf", url: "https://github.com/codewithkashi" }],
-  creator: "Altaf",
+  authors: [{ name: site.name, url: site.github }],
+  creator: site.name,
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "Altaf - Full-Stack Engineer",
-    description:
-      "Full-Stack Engineer specializing in building scalable web and mobile applications",
-    siteName: "Altaf Portfolio",
+    title: `${site.name} — ${site.role}`,
+    description: site.valueProp,
+    siteName: `${site.name} Portfolio`,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Altaf - Full-Stack Engineer",
-    description:
-      "Full-Stack Engineer specializing in building scalable web and mobile applications",
+    title: `${site.name} — ${site.role}`,
+    description: site.valueProp,
   },
+  robots: { index: true, follow: true },
 };
 
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 5,
+  themeColor: "#080808",
 };
 
 export default function RootLayout({
@@ -83,22 +63,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark">
       <body
-        className={`${syne.variable} ${instrumentSerif.variable} ${dmSans.variable} ${jetbrainsMono.variable} font-sans antialiased`}
+        className={`${inter.variable} ${playfair.variable} font-sans overflow-x-hidden`}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          forcedTheme="dark"
-          // enableSystem — re-enable when theme toggle is restored
-          storageKey="theme"
-          disableTransitionOnChange={false}
-        >
-          <Navigation />
-          {children}
-          <Toaster />
-        </ThemeProvider>
+        <div className="grain-overlay" aria-hidden />
+        <div className="bottom-blur" aria-hidden />
+        {children}
+        <CursorLight />
+        <Toaster theme="dark" />
       </body>
     </html>
   );

@@ -1,339 +1,221 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  CheckCircle2,
-  Clock,
-  Code2,
-  FileText,
-  Mail,
-  MapPin,
-  Sparkles,
-} from "lucide-react";
-
-import { stats, skillsData } from "@/constants";
-import { Hero3DBackground } from "@/components/portfolio/hero-3d-background";
-import { HeroTerminal } from "@/components/portfolio/hero-terminal";
-import { WordRotate } from "@/components/ui/word-rotate";
-import { TypingAnimation } from "@/components/ui/typing-animation";
-import { ShimmerButton } from "@/components/ui/shimmer-button";
-import { BorderBeam } from "@/components/ui/border-beam";
-import { Marquee } from "@/components/ui/marquee";
+import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { RainbowButton } from "@/components/ui/rainbow-button";
-import { cn } from "@/lib/utils";
+import { stats } from "@/constants";
 
-const ROLES = [
-  "Full Stack Developer",
-  "React & Next.js Expert",
-  "Mobile App Builder",
-  "DevOps Engineer",
-];
-
-const HIGHLIGHTS = [
-  "Production-ready",
-  "Performance optimized",
-  "Clean architecture",
-  "Responsive design",
-];
-
-const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay, ease: "easeOut" as const },
-});
-
-function GlassCard({
-  children,
-  className,
-  beam = false,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  beam?: boolean;
-}) {
-  return (
-    <div
-      className={cn(
-        "glass-panel relative overflow-hidden rounded-2xl",
-        className
-      )}
-    >
-      {beam && (
-        <BorderBeam
-          size={120}
-          duration={10}
-          colorFrom="#7c3aed"
-          colorTo="#38bdf8"
-          borderWidth={1}
-        />
-      )}
-      {children}
-    </div>
-  );
-}
+const stack = ["Next.js", "React", "TypeScript", "Node.js"];
 
 export function HeroSection() {
   return (
-    <section
-      id="hero"
-      className="relative z-20 min-h-screen bg-background pb-2 dark:bg-[#050508]"
-    >
-      <Hero3DBackground />
+    <section id="hero" className="relative overflow-hidden pt-28 sm:pt-32">
+      <div className="pointer-events-none absolute inset-0 page-atmosphere" />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.25]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(148,163,184,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.08) 1px, transparent 1px)",
+          backgroundSize: "64px 64px",
+          maskImage:
+            "radial-gradient(ellipse at center, black 20%, transparent 75%)",
+        }}
+      />
 
-      <div className="pointer-events-none absolute inset-0 z-[1]">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_50%_-20%,rgba(124,58,237,0.18),transparent)]" />
-        <div className="absolute inset-0 bg-linear-to-b from-background/40 via-transparent to-background/90 dark:from-[#050508]/40 dark:to-[#050508]/90" />
-      </div>
-
-      {/* Main content */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-20 pb-8 sm:px-5 sm:pt-24 lg:px-10 lg:pt-28 lg:pb-10">
-        <div className="grid w-full items-start gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-10">
-          {/* LEFT */}
-          <div className="lg:col-span-7">
-            <motion.div {...fadeUp(0.05)}>
-              <div className="mb-4 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/8 px-3 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-400">
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  </span>
-                  Open to work
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-muted/50 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground dark:border-white/8 dark:bg-white/4 dark:text-white/35">
-                  <MapPin className="h-3 w-3" />
-                  Lahore, PK
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-muted/50 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground dark:border-white/8 dark:bg-white/4 dark:text-white/35">
-                  <Clock className="h-3 w-3" />
-                  24h response
-                </span>
-              </div>
-            </motion.div>
-
-            <motion.div {...fadeUp(0.1)}>
-              <p className="font-serif-accent mb-1 text-lg italic text-violet-300/70 md:text-xl">
-                Hello, world — I&apos;m
-              </p>
-            </motion.div>
-
-            <motion.div {...fadeUp(0.15)} className="relative mb-4">
-              <h1 className="font-display leading-[0.9] tracking-[-0.04em]">
-                <span className="block text-[clamp(2.5rem,9vw,6.5rem)] font-extrabold text-foreground dark:text-white sm:text-[clamp(3rem,9vw,6.5rem)]">
-                  Muhammad
-                </span>
-                <span className="block text-[clamp(2.75rem,11vw,8rem)] font-extrabold text-foreground dark:text-white sm:text-[clamp(3.5rem,11vw,8rem)]">
-                  Altaf
-                </span>
-              </h1>
-            </motion.div>
-
-            <motion.div {...fadeUp(0.2)} className="mb-4 space-y-2">
-              <p className="font-serif-accent text-xl italic text-muted-foreground md:text-2xl dark:text-white/45">
-                I design & build{" "}
-                <span className="not-italic text-foreground/80 dark:text-white/75">
-                  high-performance digital products
-                </span>
-              </p>
-              <WordRotate
-                words={ROLES}
-                duration={2800}
-                className="font-display text-lg font-semibold text-violet-300 md:text-xl"
-              />
-            </motion.div>
-
-            <motion.div {...fadeUp(0.25)} className="mb-4 max-w-xl">
-              <TypingAnimation
-                words={[
-                  "React, Next.js, Node.js & React Native specialist.",
-                  "Turning ideas into production-ready apps.",
-                  "Focused on speed, scalability & great UX.",
-                ]}
-                className="text-base leading-relaxed text-muted-foreground md:text-lg dark:text-white/50"
-                typeSpeed={28}
-                deleteSpeed={16}
-                pauseDelay={2400}
-                loop
-                startOnView={false}
-                showCursor
-              />
-            </motion.div>
-
-            <motion.div {...fadeUp(0.3)}>
-              <p className="max-w-xl text-base leading-relaxed text-muted-foreground dark:text-white/35">
-                Full Stack Developer building scalable web & mobile apps —
-                from pixel-perfect UI to robust backends and cloud deployment.
-                Currently at{" "}
-                <span className="text-foreground/70 dark:text-white/55">Future Dev Solutions</span>.
-              </p>
-            </motion.div>
-
-            <motion.div {...fadeUp(0.35)} className="mt-4 flex flex-wrap gap-2">
-              {HIGHLIGHTS.map((h) => (
-                <span
-                  key={h}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-muted/50 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground dark:border-white/8 dark:bg-white/4 dark:text-white/40"
-                >
-                  <CheckCircle2 className="h-3 w-3 text-emerald-400/70" />
-                  {h}
-                </span>
-              ))}
-            </motion.div>
-          </div>
-
-          {/* RIGHT */}
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:pb-24">
+        <div>
           <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-            className="space-y-4 lg:col-span-5"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-emerald-300"
           >
-            <GlassCard beam className="p-5">
-              <div className="flex items-center gap-4">
-                <div className="relative shrink-0">
-                  <div className="absolute -inset-0.5 rounded-xl bg-linear-to-br from-violet-500 to-sky-400 opacity-60 blur-sm" />
-                  <div className="relative h-14 w-14 overflow-hidden rounded-xl border border-border/60 dark:border-white/20">
-                    <Image
-                      src="/logo.png"
-                      alt="M. Altaf"
-                      width={56}
-                      height={56}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-display text-base font-bold text-foreground dark:text-white">
-                    Muhammad Altaf
-                  </p>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground dark:text-white/35">
-                    Full Stack Engineer
-                  </p>
-                  <a
-                    href="mailto:akaltaf610@gmail.com"
-                    className="mt-1 inline-flex items-center gap-1.5 font-mono text-[11px] text-violet-400/80 hover:text-violet-300"
-                  >
-                    <Mail className="h-3 w-3" />
-                    akaltaf610@gmail.com
-                  </a>
-                </div>
-              </div>
-            </GlassCard>
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/70" />
+              <span className="relative h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            </span>
+            Available for new opportunities
+          </motion.div>
 
-            <HeroTerminal />
+          <motion.h1
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.05 }}
+            className="font-display max-w-2xl text-[clamp(2.2rem,5.5vw,4.2rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white"
+          >
+            Building Digital Products That Actually Make an Impact.
+          </motion.h1>
 
-            {/* CTA buttons — under terminal */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.45 }}
-              className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap"
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="mt-5 max-w-xl text-[15px] leading-relaxed text-slate-400 sm:text-base"
+          >
+            I&apos;m Muhammad Altaf, a Full Stack Developer specializing in
+            building scalable web applications, SaaS platforms, AI-powered
+            products, and modern digital experiences.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.15 }}
+            className="mt-5 flex flex-wrap gap-2"
+          >
+            {stack.map((item) => (
+              <span
+                key={item}
+                className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-slate-300"
+              >
+                {item}
+              </span>
+            ))}
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.2 }}
+            className="mt-7 flex flex-col gap-3 sm:flex-row"
+          >
+            <Button
+              size="lg"
+              className="rounded-xl bg-blue-500 px-5 text-white hover:bg-blue-400"
+              onClick={() =>
+                document
+                  .getElementById("projects")
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
             >
-              <RainbowButton
-                size="lg"
-                className="h-11 w-full flex-1 font-display text-sm font-semibold sm:w-auto"
-                onClick={() =>
-                  document
-                    .getElementById("projects")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
-              >
-                <Sparkles className="h-4 w-4" />
-                View Projects
-                <ArrowRight className="h-4 w-4" />
-              </RainbowButton>
-
-              <ShimmerButton
-                className="h-11 w-full flex-1 sm:w-auto"
-                onClick={() =>
-                  document
-                    .getElementById("contact")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
-              >
-                <span className="flex items-center justify-center gap-1.5 font-display text-sm font-semibold">
-                  Hire Me
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
-              </ShimmerButton>
-
-              <Button
-                variant="outline"
-                size="lg"
-                asChild
-                className="h-11 w-full flex-1 border-border/60 bg-muted/50 text-sm text-foreground/80 hover:bg-muted hover:text-foreground dark:border-white/10 dark:bg-white/4 dark:text-white/70 dark:hover:bg-white/8 dark:hover:text-white sm:w-auto"
-              >
-                <a href="/Altaf_Resume.pdf" download="Altaf_Resume.pdf">
-                  <FileText className="mr-2 h-4 w-4" />
-                  Resume
-                </a>
-              </Button>
-            </motion.div>
-
-            {/* Stats — visible first impression, under CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.55 }}
-              className="grid grid-cols-3 gap-2 rounded-2xl border border-border/60 bg-muted/40 px-3 py-3 backdrop-blur-sm dark:border-white/8 dark:bg-white/4 sm:gap-3 sm:px-4 sm:py-4"
+              Explore My Work
+              <ArrowRight className="ml-1.5 h-4 w-4" />
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="rounded-xl border-white/15 bg-white/[0.03] text-white hover:bg-white/[0.06]"
+              onClick={() =>
+                document
+                  .getElementById("contact")
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
             >
-              {stats.map((stat, i) => (
-                <div key={i} className="text-center">
-                  <p className="font-display text-xl font-bold text-foreground dark:text-white sm:text-2xl lg:text-3xl">
-                    {stat.value}
-                  </p>
-                  <p className="mt-1 font-mono text-[9px] uppercase leading-tight tracking-wider text-muted-foreground dark:text-white/35 lg:text-[10px]">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-              <div className="text-center">
-                <p className="font-display text-xl font-bold text-foreground dark:text-white sm:text-2xl lg:text-3xl">
-                  100%
+              Let&apos;s Connect
+              <ArrowUpRight className="ml-1.5 h-4 w-4" />
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              asChild
+              className="rounded-xl border-white/15 bg-white/[0.03] text-slate-300 hover:bg-white/[0.06] hover:text-white"
+            >
+              <a
+                href="/Muhammad_Altaf_Resume.pdf"
+                download="Muhammad_Altaf_Resume.pdf"
+              >
+                <FileText className="mr-2 h-4 w-4" />
+                Resume
+              </a>
+            </Button>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.25 }}
+            className="mt-8 flex gap-8 border-t border-white/10 pt-6"
+          >
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <p className="font-display text-2xl font-bold text-white">
+                  {stat.value}
                 </p>
-                <p className="mt-1 font-mono text-[9px] uppercase leading-tight tracking-wider text-muted-foreground dark:text-white/35 lg:text-[10px]">
-                  Client Focus
+                <p className="mt-1 text-xs uppercase tracking-[0.16em] text-slate-500">
+                  {stat.label}
                 </p>
               </div>
-            </motion.div>
-
-            {/* Compact contact note */}
-            <div className="flex flex-col gap-2 rounded-xl border border-border/50 bg-muted/30 px-3 py-2.5 dark:border-white/6 dark:bg-white/3 sm:flex-row sm:items-center sm:justify-between">
-              <span className="flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground dark:text-white/35">
-                <MapPin className="h-3 w-3" />
-                Lahore · Remote OK
-              </span>
-              <span className="flex items-center gap-1.5 font-mono text-[10px] text-emerald-400/60">
-                <Code2 className="h-3 w-3" />
-                Accepting projects
-              </span>
-            </div>
+            ))}
           </motion.div>
         </div>
-      </div>
 
-      {/* Bottom fade — separates hero from next section */}
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-24 bg-linear-to-t from-background to-transparent dark:from-[#050508]" />
-
-      {/* Tech marquee */}
-      <div className="relative z-10 border-t border-border/40 bg-background backdrop-blur-xl dark:border-white/6 dark:bg-[#050508]">
-        <Marquee pauseOnHover className="[--duration:40s] py-3">
-          {Array.from(
-            new Map(skillsData.map((s) => [s.name, s])).values()
-          ).map((skill) => (
-            <div
-              key={skill.name}
-              className="flex items-center gap-2 rounded-full border border-border/60 bg-muted/50 px-3.5 py-1 font-mono text-[11px] text-muted-foreground transition-colors hover:border-violet-500/30 hover:text-foreground dark:border-white/8 dark:bg-white/4 dark:text-white/40 dark:hover:text-white/70"
-            >
-              <Image src={skill.icon} alt={skill.name} width={14} height={14} />
-              {skill.name}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="relative"
+        >
+          <div className="absolute -inset-6 rounded-[2rem] bg-[radial-gradient(circle_at_30%_20%,rgba(59,130,246,0.18),transparent_45%),radial-gradient(circle_at_80%_70%,rgba(139,92,246,0.14),transparent_40%)] blur-2xl" />
+          <div className="surface-card relative overflow-hidden rounded-2xl">
+            <div className="flex items-center gap-2 border-b border-white/8 px-4 py-3">
+              <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+              <span className="ml-3 font-mono text-[11px] text-slate-500">
+                altaf@portfolio — profile.ts
+              </span>
             </div>
-          ))}
-        </Marquee>
+            <div className="space-y-1.5 px-4 py-5 font-mono text-[12px] leading-6 sm:text-[13px]">
+              <p>
+                <span className="text-violet-300">const</span>{" "}
+                <span className="text-sky-300">engineer</span>{" "}
+                <span className="text-slate-400">= {"{"}</span>
+              </p>
+              <p className="pl-4">
+                <span className="text-rose-300">name</span>
+                <span className="text-slate-500">:</span>{" "}
+                <span className="text-emerald-300">&quot;Muhammad Altaf&quot;</span>
+                <span className="text-slate-500">,</span>
+              </p>
+              <p className="pl-4">
+                <span className="text-rose-300">role</span>
+                <span className="text-slate-500">:</span>{" "}
+                <span className="text-emerald-300">
+                  &quot;Full Stack Developer&quot;
+                </span>
+                <span className="text-slate-500">,</span>
+              </p>
+              <p className="pl-4">
+                <span className="text-rose-300">experience</span>
+                <span className="text-slate-500">:</span>{" "}
+                <span className="text-amber-300">&quot;2+ years&quot;</span>
+                <span className="text-slate-500">,</span>
+              </p>
+              <p className="pl-4">
+                <span className="text-rose-300">stack</span>
+                <span className="text-slate-500">:</span>{" "}
+                <span className="text-slate-400">[</span>
+                <span className="text-emerald-300">&quot;Next.js&quot;</span>
+                <span className="text-slate-500">,</span>{" "}
+                <span className="text-emerald-300">&quot;TypeScript&quot;</span>
+                <span className="text-slate-500">,</span>{" "}
+                <span className="text-emerald-300">&quot;Node.js&quot;</span>
+                <span className="text-slate-400">]</span>
+                <span className="text-slate-500">,</span>
+              </p>
+              <p className="pl-4">
+                <span className="text-rose-300">focus</span>
+                <span className="text-slate-500">:</span>{" "}
+                <span className="text-emerald-300">
+                  &quot;SaaS · AI · Mobile&quot;
+                </span>
+                <span className="text-slate-500">,</span>
+              </p>
+              <p className="pl-4">
+                <span className="text-rose-300">openToWork</span>
+                <span className="text-slate-500">:</span>{" "}
+                <span className="text-sky-300">true</span>
+              </p>
+              <p>
+                <span className="text-slate-400">{"}"}</span>
+                <span className="text-slate-500">;</span>
+              </p>
+              <p className="pt-3 text-slate-500">
+                <span className="text-violet-300">export default</span> engineer;
+              </p>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

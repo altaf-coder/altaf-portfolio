@@ -1,230 +1,128 @@
 "use client";
-import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
-import { useRouter, usePathname } from "next/navigation";
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Menu, X } from "lucide-react";
-// import { AnimatedThemeToggler } from "./ui/animated-theme-toggler";
 
-const Navigation = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const navItems = [
+  { label: "Home", href: "/#hero" },
+  { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Contact", href: "/#contact" },
+];
+
+export default function Navigation() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("hero");
   const router = useRouter();
   const pathname = usePathname();
 
-  const navItems = [
-    { label: "Home", href: "/#hero" },
-    { label: "Skills", href: "/#skills" },
-    { label: "Projects", href: "/#projects" },
-    { label: "Experience", href: "/#experience" },
-    { label: "Contact", href: "/#contact" },
-  ];
-
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-
-      // Update active section based on scroll position
-      const sections = navItems.map((item) => item.href.slice(1));
-      const current = sections.find((section) => {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          return rect.top <= 100 && rect.bottom >= 100;
-        }
-        return false;
-      });
-
-      setActiveSection(current || "hero");
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const ids = navItems.map((i) => i.href.replace("/#", ""));
+      const current =
+        ids.find((id) => {
+          const el = document.getElementById(id);
+          if (!el) return false;
+          const rect = el.getBoundingClientRect();
+          return rect.top <= 120 && rect.bottom >= 120;
+        }) || "hero";
+      setActive(current);
     };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollToSection = (href: string) => {
-    // Check if we're on the home page
-    const isHomePage = pathname === "/";
-    const sectionId = href.startsWith("/#") ? href.slice(2) : href.slice(1);
-    const element = document.querySelector(`#${sectionId}`);
-
-    if (element && isHomePage) {
-      // If element exists and we're on home page, scroll to it
-      element.scrollIntoView({ behavior: "smooth" });
+  const go = (href: string) => {
+    const id = href.replace("/#", "");
+    const el = document.getElementById(id);
+    if (pathname === "/" && el) {
+      el.scrollIntoView({ behavior: "smooth" });
     } else {
-      // If element doesn't exist or we're not on home page, navigate to home page with hash
-      const targetUrl = href.startsWith("/#") ? href : `/#${sectionId}`;
-      router.push(targetUrl);
+      router.push(href);
     }
-    setIsMobileMenuOpen(false);
+    setOpen(false);
   };
 
   return (
-    <>
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.8 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled
-            ? "border-b border-border/50 bg-background/85 backdrop-blur-xl"
-            : "bg-transparent"
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4">
+      <nav
+        className={`glass mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl px-4 transition-all sm:h-16 sm:px-5 ${
+          scrolled ? "shadow-[0_12px_40px_rgba(0,0,0,0.35)]" : ""
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center justify-between h-16 md:h-20">
-            {/* Logo */}
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="flex items-center gap-3 cursor-pointer"
-              onClick={() => scrollToSection("/#hero")}
+        <button onClick={() => go("/#hero")} className="text-left">
+          <span className="font-display text-sm font-bold tracking-tight text-white sm:text-base">
+            Muhammad Altaf
+          </span>
+        </button>
+
+        <div className="hidden items-center gap-1 lg:flex">
+          {navItems.map((item) => (
+            <button
+              key={item.label}
+              onClick={() => go(item.href)}
+              className={`rounded-lg px-3 py-1.5 text-sm transition ${
+                active === item.href.replace("/#", "")
+                  ? "bg-white/8 text-white"
+                  : "text-slate-400 hover:text-white"
+              }`}
             >
-              <div className="w-10 h-10 rounded-lg overflow-hidden shadow-lg">
-                <Image
-                  src="/logo.png"
-                  alt="Muhammad Altaf Logo"
-                  width={40}
-                  height={40}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="hidden sm:block">
-                <h1 className="font-bold text-lg">Muhammad Altaf</h1>
-                <p className="text-xs text-muted-foreground">
-                  Full Stack Developer
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-8">
-              {navItems.map((item, index) => (
-                <motion.button
-                  key={item.label}
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1, duration: 0.5 }}
-                  onClick={() => scrollToSection(item.href)}
-                  className={`relative px-3 py-2 text-sm font-medium transition-colors hover:text-primary ${
-                    activeSection === item.href.slice(1)
-                      ? "text-primary"
-                      : "text-muted-foreground"
-                  }`}
-                >
-                  {item.label}
-                  {activeSection === item.href.slice(1) && (
-                    <motion.div
-                      layoutId="activeTab"
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full"
-                      initial={false}
-                      transition={{
-                        type: "spring",
-                        stiffness: 500,
-                        damping: 30,
-                      }}
-                    />
-                  )}
-                </motion.button>
-              ))}
-            </div>
-
-            {/* Right side actions */}
-            <div className="flex items-center gap-4">
-              {/* Theme toggle — disabled for now; dark theme is forced */}
-              {/* <AnimatedThemeToggler className="mr-2 sm:mr-0" /> */}
-
-              {/* Hire Me Button */}
-              <Button
-                variant="default"
-                size="sm"
-                className="hidden sm:flex"
-                onClick={() => scrollToSection("#contact")}
-              >
-                Hire Me
-              </Button>
-
-              {/* Mobile menu toggle */}
-              <motion.button
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="md:hidden p-2 rounded-lg glass"
-                aria-label="Toggle menu"
-              >
-                {isMobileMenuOpen ? (
-                  <X className="w-5 h-5" />
-                ) : (
-                  <Menu className="w-5 h-5" />
-                )}
-              </motion.button>
-            </div>
-          </div>
+              {item.label}
+            </button>
+          ))}
         </div>
 
-        {/* Mobile Menu */}
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{
-            opacity: isMobileMenuOpen ? 1 : 0,
-            height: isMobileMenuOpen ? "auto" : 0,
-          }}
-          transition={{ duration: 0.3 }}
-          className="md:hidden overflow-hidden border-t border-border/50 bg-background/95 backdrop-blur-xl"
-        >
-          <div className="px-6 py-4 space-y-4">
-            {navItems.map((item,index) => (
-              <motion.button
+        <div className="flex items-center gap-2">
+          <Button
+            size="sm"
+            className="hidden rounded-xl bg-blue-500 px-4 text-white hover:bg-blue-400 sm:inline-flex"
+            onClick={() => go("/#contact")}
+          >
+            Let&apos;s Talk
+          </Button>
+          <button
+            className="rounded-lg p-2 text-slate-300 lg:hidden"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            className="glass mx-auto mt-2 max-w-6xl space-y-1 rounded-2xl p-3 lg:hidden"
+          >
+            {navItems.map((item) => (
+              <button
                 key={item.label}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{
-                  opacity: isMobileMenuOpen ? 1 : 0,
-                  x: isMobileMenuOpen ? 0 : -20,
-                }}
-                transition={{ delay: index * 0.1, duration: 0.3 }}
-                onClick={() => scrollToSection(item.href)}
-                className={`block w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  activeSection === item.href.slice(1)
-                    ? "bg-primary/20 text-primary"
-                    : "text-muted-foreground hover:text-primary hover:bg-background/50"
-                }`}
+                onClick={() => go(item.href)}
+                className="block w-full rounded-xl px-3 py-2.5 text-left text-sm text-slate-300 hover:bg-white/5 hover:text-white"
               >
                 {item.label}
-              </motion.button>
+              </button>
             ))}
-            <div className="pt-4 border-t border-border/50">
-              <Button
-                variant="default"
-                size="sm"
-                className="w-full"
-                onClick={() => scrollToSection("#contact")}
-              >
-                Hire Me
-              </Button>
-            </div>
-          </div>
-        </motion.div>
-      </motion.nav>
-
-      {/* Status Badge */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 1, duration: 0.5 }}
-        className="fixed bottom-6 right-6 z-40 hidden lg:block"
-      >
-        <Badge
-          variant="secondary"
-          className="glass px-4 py-2 hover:bg-accent hover:text-accent-foreground transition-all duration-300"
-        >
-          <div className="w-2 h-2 bg-green rounded-full mr-2 animate-pulse" />
-          Available for hire
-        </Badge>
-      </motion.div>
-    </>
+            <Button
+              className="mt-1 w-full rounded-xl bg-blue-500 text-white hover:bg-blue-400"
+              onClick={() => go("/#contact")}
+            >
+              Let&apos;s Talk
+            </Button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
-};
-
-export default Navigation;
+}
