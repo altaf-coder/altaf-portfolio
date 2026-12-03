@@ -1,29 +1,30 @@
 import {
-  Code,
-  Smartphone,
-  Cloud,
-  Award,
+  Code2,
+  Database,
+  Layers,
   Mail,
   Phone,
   MapPin,
   Github,
   Linkedin,
-  Instagram,
-  Globe,
+  ShoppingCart,
+  LineChart,
+  BookOpen,
+  Heart,
+  Sparkles,
+  Smartphone,
+  Server,
+  Smartphone as MobileIcon,
+  Wrench,
+  Boxes,
+  Workflow,
+  Rocket,
 } from "lucide-react";
-const stats = [
-  { label: "Years Experience", value: "1.8+", icon: Award },
-  { label: "Projects Completed", value: "10+", icon: Code },
-  // { label: "Mobile Apps", value: "10+", icon: Smartphone },
-  // { label: "Cloud Deployments", value: "15+", icon: Cloud },
-];
 
-const techStack = {
-  Frontend: ["React", "Next.js", "TypeScript", "Tailwind CSS", "React Native"],
-  Backend: ["Node.js", "Express", "PostgreSQL", "MongoDB", "Next.js"],
-  DevOps: ["Docker",],
-  Tools: ["Git", "VS Code", "Bitbucket", "Github"],
-};
+const stats = [
+  { label: "Years Experience", value: "2+" },
+  { label: "Production Products", value: "6+" },
+];
 
 const contactInfo = [
   {
@@ -35,8 +36,8 @@ const contactInfo = [
   {
     icon: Phone,
     label: "Phone",
-    value: "+92 341 5634031",
-    href: "tel:+923415634031",
+    value: "+92 347 1691530",
+    href: "tel:+923471691530",
   },
   {
     icon: MapPin,
@@ -50,450 +51,257 @@ const socialLinks = [
   {
     icon: Github,
     label: "GitHub",
-    href: "https://github.com/codewithkashi",
-    color: "hover:text-foreground",
+    href: "https://github.com/altaf-coder",
   },
   {
     icon: Linkedin,
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/codewithkashif/",
-    color: "hover:text-blue-400",
+    href: "https://www.linkedin.com/in/muhammad-altaf-35850738a",
   },
   {
-    icon: Instagram,
-    label: "Instagram",
-    href: "https://www.instagram.com/majestic.kashif/",
-    color: "hover:text-blue-400",
+    icon: Mail,
+    label: "Email",
+    href: "mailto:akaltaf610@gmail.com",
   },
 ];
 
 const projectTypes = [
   "Web Development",
   "Mobile App",
-  "DevOps/Cloud",
   "Full Stack Solution",
+  "SaaS Platform",
   "Consultation",
   "Other",
 ];
 
 const experiences = [
   {
-    title: "Full Stack Engineer",
+    title: "Full Stack Developer",
     company: "Future Dev Solutions",
     type: "Full-time",
     icon: "/fds.png",
-    location: "Lahore, Pakistan",
-    duration: "2024 - Present",
+    location: "Remote / Pakistan",
+    duration: "Dec 2024 – December 2026",
     description:
-      "Leading comprehensive full-stack development initiatives spanning web, mobile, and DevOps domains. Architected and deployed high-availability infrastructure solutions while managing cross-functional development teams.",
+      "Designed and shipped scalable full-stack applications and SaaS platforms using Next.js, React, TypeScript, Node.js, and PostgreSQL — taking features from design through production deployment.",
     achievements: [
-      // "Managed a team of 12 developers across multiple projects",
-      "Successfully led 5+ major projects from conception to deployment",
-      "Built high-availability server infrastructure from scratch with zero downtime",
-      // "Implemented DNS failover and load balancing systems handling 10k users per minute",
-      "Established comprehensive DevOps pipeline and deployment strategies",
-      "Delivered scalable solutions across web and mobile platforms",
+      "Architected and delivered scalable full-stack applications and SaaS platforms",
+      "Engineered secure authentication systems, REST APIs, admin dashboards, and AI-powered features",
+      "Integrated Stripe payments, Socket.IO real-time communication, Firebase notifications, and RBAC",
+      "Owned deployment workflows, database optimization, and CI/CD pipelines",
     ],
     technologies: [
+      "Next.js",
+      "TypeScript",
       "React",
-      "Next.js",
       "Node.js",
-      "TypeScript",
-      "React Native",
-      "Docker",
       "PostgreSQL",
-      "MongoDB",
-      "Redis",
-      "CI/CD",
-    ],
-    color: "border-primary",
-  },
-  {
-    title: "Freelance Full Stack Developer",
-    company: "Independent Contractor",
-    type: "Freelance",
-    location: "Remote",
-    icon: "/upwork.png",
-    duration: "Started since 2025 (Freelance)",
-    description:
-     "I am also ready for working as a freelancer on any project you want to start.",
-    achievements: [
-      "I will work on your project with my best effort and dedication.",
-      "I will deliver the project on time and within the budget.",
-      "I will provide the best possible solution for your project.",
-    ],
-    technologies: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Next.js",
-      "Node.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Shade Components",
       "Prisma",
-      "PostgreSQL",
-      "MongoDB",
-      "Redis",
-      "CI/CD",
-      "Git",
-      "VS Code",
+      "React Native",
+      "Stripe",
     ],
-    color: "border-accent-subtle",
   },
 ];
 
 const projects = [
   {
-    title: "Auoura — Commerce OS & Multi-tenant CRM",
+    title: "Martivo",
     description:
-      "Multi-tenant CRM + e-commerce platform for running online stores. Owners manage products (with variants), orders, customers, branches, inventory, coupons, CMS, analytics, and staff — plus a customer storefront with cart, checkout, and order tracking. Supports multi-branch stores, subscriptions, role-based access, and real-time notifications.",
-    image: "/projects/aroura.png",
-    type: "Full Stack Web",
-    icon: Globe,
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "PostgreSQL",
-      "Prisma",
-      "Stripe",
-      "Socket.io",
-      "NextAuth",
-    ],
-    features: [
-      "Multi-tenant Stores",
-      "Inventory & Branches",
-      "Stripe Billing",
-      "Real-time Notifications",
-    ],
-    github: "#",
-    demo: "#",
-    role: "Full Stack Developer",
-    duration: "Ongoing",
-    category: "web",
+      "A multi-tenant e-commerce platform with store creation, product management, orders, customer CRM, offline POS, payment integrations and WhatsApp/email notifications.",
+    image: "/projects/martivo.jpg",
+    type: "E-Commerce SaaS",
+    icon: ShoppingCart,
+    technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+    features: ["Multi-tenant", "Offline POS", "Payments", "Notifications"],
+    github: "",
+    demo: "https://martivo.online/",
     featured: true,
   },
   {
-    title: "Future Soul - Dating & Matchmaking App & Website",
+    title: "Humrahi",
     description:
-      "Modern dating and matchmaking mobile & web application with comprehensive matching algorithms, real-time chat features, audio and video calling capabilities, and all standard dating app functionalities.",
-    image: "/projects/futuresoul.png",
-    type: "Mobile & web Application",
-    icon: Smartphone,
-    technologies: [
-      "Next.js",
-      "React Native",
-      "PostgreSQL",
-      "Prisma",
-      "Socket.io",
-    ],
-    features: [
-      "Smart Matching",
-      "Real-time Chat",
-      "Audio/Video Calls",
-      "Profile Management",
-    ],
-    github: "#",
-    demo: "#",
-    role: "Full Stack Developer",
-    duration: "4 months",
-    category: "mobile",
-  },
-
-  {
-    title: "FFC Sports Complex - Event Management",
-    description:
-      "Comprehensive sports event management mobile application featuring match scheduling, timing management, push notifications, visitor registration, and integrated map services for sports complex operations.",
-    image: "/projects/ffc.png",
-    type: "Mobile App",
-    icon: Smartphone,
-    technologies: [
-      "React Native",
-      "Next.js",
-      "PostgreSQL",
-      "Firebase",
-      "Maps Integration",
-    ],
-    features: [
-      "Match Scheduling",
-      "Real-time Notifications",
-      "Visitor Registration",
-      "Map Integration",
-    ],
-    github: "#",
-    demo: "#",
-    role: "Mobile Developer",
-    duration: "5 months",
-    category: "mobile",
+      "A matrimonial platform with OTP authentication, real-time messaging, subscriptions and interest matching.",
+    image: "/projects/humrahi.jpg",
+    type: "Full Stack Platform",
+    icon: Heart,
+    technologies: ["Next.js 15", "TypeScript", "Prisma", "PostgreSQL"],
+    features: ["OTP Auth", "Realtime Chat", "Subscriptions", "Matching"],
+    github: "",
+    demo: "https://humrahi.net/",
+    featured: true,
   },
   {
-    title: "Orby Display - Digital Signage Control",
+    title: "PakPrep",
     description:
-      "Real-time digital signage management system for controlling TV ads and banners. Features screen management, admin web panel for content control, and mobile app for displaying advertisements with live updates.",
-    image: "/projects/orbydisplay.png",
-    type: "Full Stack Mobile & Web",
-    icon: Globe,
-    technologies: [
-      "React Native",
-      "Next.js",
-      "Socket.io",
-      "PostgreSQL",
-      "Real-time Sync",
-    ],
-    features: [
-      "Real-time Control",
-      "Screen Management",
-      "Admin Panel",
-      "Live Updates",
-    ],
-    github: "#",
-    demo: "#",
-    role: "Full Stack Developer",
-    duration: "2 months",
-    category: "web",
+      "An exam preparation marketplace for CSS, PMS, PPSC, FPSC and MCAT with secure checkout and instant content access.",
+    image: "/projects/pakprep.jpg",
+    type: "Marketplace",
+    icon: BookOpen,
+    technologies: ["Next.js", "TypeScript", "PostgreSQL"],
+    features: ["Exam Catalog", "Secure Checkout", "Instant Unlock", "Previews"],
+    github: "",
+    demo: "https://pakprep.online/",
+    featured: true,
   },
   {
-    title: "Juliet Nails - Salon Management System",
+    title: "TradeNova",
     description:
-      "Comprehensive salon management platform with multi-location support featuring turn tracker, payroll management, services and staff management, client registration and reservation system. Includes integrated Stripe payments and printer functionality for complete salon operations.",
+      "An AI-powered trading analysis platform with live Binance market data, market sentiment, technical analysis and automated demo trading.",
+    image: "/projects/tradenova.jpg",
+    type: "AI / Fintech",
+    icon: LineChart,
+    technologies: ["Next.js", "TypeScript", "PostgreSQL", "WebSockets"],
+    features: ["Live Market Data", "AI Analysis", "Demo Trading", "Sentiment"],
+    github: "",
+    demo: "https://altaf.futuredevsolutions.com/",
+    featured: true,
+  },
+  {
+    title: "Posty AI",
+    description:
+      "An AI-powered social media content generation and scheduling platform for LinkedIn and Facebook with subscription billing.",
+    image: "/projects/posty-ai.jpg",
+    type: "AI SaaS",
+    icon: Sparkles,
+    technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Stripe"],
+    features: ["AI Content", "Scheduling", "Stripe Billing", "Auth"],
+    github: "",
+    demo: "",
+  },
+  {
+    title: "Salon POS System",
+    description:
+      "A salon management ecosystem with booking, payroll tracking, payment integrations and customer/staff mobile applications.",
     image: "/projects/jtnails.png",
-    type: "Full Stack Web & Mobile",
-    icon: Globe,
-    technologies: [
-      "Next.js",
-      "React Native",
-      "PostgreSQL",
-      "Firebase",
-      "Stripe",
-    ],
-    features: [
-      "Multi-location Support",
-      "Turn Tracker",
-      "Payroll Management",
-      "Reservation System",
-    ],
-    github: "#",
-    demo: "#",
-    role: "Full Stack Developer",
-    duration: "2 months",
-    category: "web",
+    type: "Web & Mobile",
+    icon: Smartphone,
+    technologies: ["Next.js", "React Native", "PostgreSQL", "Firebase", "Stripe"],
+    features: ["Booking", "Payroll", "Payments", "Push Notifications"],
+    github: "",
+    demo: "",
+  },
+];
+
+const skillGroups = [
+  {
+    title: "Frontend",
+    icon: Code2,
+    items: ["Next.js", "React.js", "TypeScript", "JavaScript", "Tailwind CSS"],
   },
   {
-    title: "Flex Track - Fitness Tracking & Gym Management System",
+    title: "Backend",
+    icon: Server,
+    items: ["Node.js", "Express.js", "REST APIs", "Socket.IO"],
+  },
+  {
+    title: "Database",
+    icon: Database,
+    items: ["PostgreSQL", "MongoDB", "Prisma ORM"],
+  },
+  {
+    title: "Mobile",
+    icon: MobileIcon,
+    items: ["React Native"],
+  },
+  {
+    title: "Tools",
+    icon: Wrench,
+    items: ["Git", "Firebase", "Stripe", "CI/CD"],
+  },
+];
+
+const valueProps = [
+  {
+    title: "End-to-end product development",
     description:
-      "Comprehensive fitness tracking and gym management platform with multi-location support featuring turn tracker, payroll management, services and staff management, client registration and reservation system. Includes integrated Stripe payments and printer functionality for complete gym operations.",
-    image: "/projects/flextrack.jpg",
-    type: "Full Stack Web & Mobile",
-    icon: Globe,
-    technologies: [
-      "Next.js",
-      "React Native",
-      "PostgreSQL",
-      "Firebase",
-      "Stripe",
-    ],
-    features: [
-      "Multi-location Support",
-      "Turn Tracker",
-      "Payroll Management",
-      "Reservation System",
-    ],
-    github: "#",
-    demo: "#",
-    role: "Full Stack Developer",
-    duration: "2 months",
-    category: "web",
+      "I take features from idea to production — UI, APIs, data models, and deployment.",
+    icon: Layers,
+  },
+  {
+    title: "Scalable application architecture",
+    description:
+      "Clean structure for multi-tenant SaaS, auth systems, and growing product surfaces.",
+    icon: Boxes,
+  },
+  {
+    title: "Clean and maintainable code",
+    description:
+      "Readable TypeScript, pragmatic patterns, and decisions that stay easy to extend.",
+    icon: Code2,
+  },
+  {
+    title: "Problem solving",
+    description:
+      "I focus on the real product constraint first — then ship the simplest reliable solution.",
+    icon: Workflow,
+  },
+  {
+    title: "API development and integration",
+    description:
+      "REST APIs, third-party services, payments, notifications, and realtime workflows.",
+    icon: Server,
+  },
+  {
+    title: "Database design & deployment",
+    description:
+      "PostgreSQL/Prisma modeling, performance-minded queries, and CI/CD release habits.",
+    icon: Rocket,
   },
 ];
 
-const skillsData = [
-  // Frontend
-  {
-    name: "React",
-    category: "Frontend",
-    icon: "/icons/react.png",
-    color: "from-blue-400 to-cyan-400",
-  },
-  {
-    name: "Next.js",
-    category: "Frontend",
-    icon: "/icons/next_js.png",
-    color: "from-gray-800 to-gray-600",
-  },
-  {
-    name: "TypeScript",
-    category: "Frontend",
-    icon: "/icons/typescript.png",
-    color: "from-blue-600 to-blue-400",
-  },
-  {
-    name: "JavaScript",
-    category: "Frontend",
-    icon: "/icons/javascript.png",
-    color: "from-yellow-400 to-yellow-600",
-  },
-  {
-    name: "Tailwind CSS",
-    category: "Frontend",
-    icon: "/icons/tailwind_css.png",
-    color: "from-cyan-400 to-teal-400",
-  },
-  {
-    name: "Bootstrap",
-    category: "Frontend",
-    icon: "/icons/bootstrap.png",
-    color: "from-purple-500 to-purple-700",
-  },
-
-  // Backend
-  {
-    name: "Node.js",
-    category: "Backend",
-    icon: "/icons/node_js.png",
-    color: "from-green-500 to-green-700",
-  },
-  {
-    name: "Next.js",
-    category: "Backend",
-    icon: "/icons/next_js.png",
-    color: "from-gray-800 to-gray-600",
-  },
-  {
-    name: "Express.js",
-    category: "Backend",
-    icon: "/icons/express.png",
-    color: "from-gray-600 to-gray-800",
-  },
-  {
-    name: "Firebase",
-    category: "Backend",
-    icon: "/icons/firebase.png",
-    color: "from-orange-400 to-yellow-500",
-  },
-
-  // Mobile
-  {
-    name: "React Native",
-    category: "Mobile",
-    icon: "/icons/react.png",
-    color: "from-blue-500 to-purple-500",
-  },
-  {
-    name: "Expo",
-    category: "Mobile",
-    icon: "/icons/expo.png",
-    color: "from-indigo-500 to-blue-500",
-  },
-
-  // Database
-  {
-    name: "PostgreSQL",
-    category: "Database",
-    icon: "/icons/postgresql.png",
-    color: "from-blue-600 to-indigo-600",
-  },
-  {
-    name: "MongoDB",
-    category: "Database",
-    icon: "/icons/mongodb.png",
-    color: "from-green-600 to-emerald-600",
-  },
-  {
-    name: "Prisma",
-    category: "Database",
-    icon: "/icons/postgresql.png", // Using PostgreSQL icon as Prisma works with it
-    color: "from-indigo-600 to-purple-600",
-  },
-
-  // DevOps & Cloud
-  {
-    name: "Docker",
-    category: "DevOps",
-    icon: "/icons/docker.png",
-    color: "from-blue-500 to-blue-700",
-  },
-  // {
-  //   name: "Kubernetes",
-  //   category: "DevOps",
-  //   icon: "/icons/kubernetes.png",
-  //   color: "from-blue-600 to-indigo-600",
-  // },
-  // {
-  //   name: "AWS",
-  //   category: "DevOps",
-  //   icon: "/icons/aws.png",
-  //   color: "from-orange-500 to-yellow-500",
-  // },
-  // {
-  //   name: "Digital Ocean",
-  //   category: "DevOps",
-  //   icon: "/icons/digital_ocean.png",
-  //   color: "from-blue-500 to-cyan-500",
-  // },
-  // {
-  //   name: "Linux",
-  //   category: "DevOps",
-  //   icon: "/icons/linux.png",
-  //   color: "from-gray-700 to-black",
-  // },
-  {
-    name: "CI/CD",
-    category: "DevOps",
-    icon: "/icons/ci_cd.png",
-    color: "from-green-500 to-green-700",
-  },
-
-  // Tools & Others
-  {
-    name: "Git",
-    category: "Tools",
-    icon: "/icons/git.png",
-    color: "from-orange-600 to-red-600",
-  },
-  {
-    name: "GitHub",
-    category: "Tools",
-    icon: "/icons/github.png",
-    color: "from-gray-700 to-black",
-  },
-  {
-    name: "Bitbucket",
-    category: "Tools",
-    icon: "/icons/bitbucket.png",
-    color: "from-blue-600 to-blue-800",
-  },
-  {
-    name: "VS Code",
-    category: "Tools",
-    icon: "/icons/visual_studio_code.png",
-    color: "from-blue-500 to-blue-700",
-  },
-  {
-    name: "Android Studio",
-    category: "Tools",
-    icon: "/icons/android_studio.png",
-    color: "from-green-500 to-green-700",
-  },
+const aboutHighlights = [
+  "Production-ready SaaS platforms",
+  "Multi-tenant e-commerce systems",
+  "AI-powered applications",
+  "Authentication and authorization systems",
+  "REST API architecture",
+  "Payment integrations",
+  "Real-time communication",
+  "Web and mobile applications",
 ];
 
-const categories = [
-  "Frontend",
-  "Backend",
-  "Mobile",
-  "Database",
-  "DevOps",
-  "Tools",
-];
+const skillsData = skillGroups.flatMap((group) =>
+  group.items.map((name) => ({
+    name,
+    category: group.title,
+    icon:
+      name.includes("Next")
+        ? "/icons/next_js.png"
+        : name.includes("React")
+          ? "/icons/react.png"
+          : name.includes("TypeScript")
+            ? "/icons/typescript.png"
+            : name.includes("JavaScript")
+              ? "/icons/javascript.png"
+              : name.includes("Tailwind")
+                ? "/icons/tailwind_css.png"
+                : name.includes("Node")
+                  ? "/icons/node_js.png"
+                  : name.includes("Express")
+                    ? "/icons/express.png"
+                    : name.includes("PostgreSQL") || name.includes("Prisma")
+                      ? "/icons/postgresql.png"
+                      : name.includes("Mongo")
+                        ? "/icons/mongodb.png"
+                        : name.includes("Firebase")
+                          ? "/icons/firebase.png"
+                          : name.includes("Git")
+                            ? "/icons/git.png"
+                            : name.includes("CI")
+                              ? "/icons/ci_cd.png"
+                              : "/icons/javascript.png",
+  }))
+);
 
 export {
   stats,
-  techStack,
   contactInfo,
   socialLinks,
   projectTypes,
   experiences,
   projects,
   skillsData,
-  categories,
+  skillGroups,
+  valueProps,
+  aboutHighlights,
 };

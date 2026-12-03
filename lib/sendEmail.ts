@@ -8,30 +8,42 @@ interface MailData {
   attachmentPath?: string;
   attachmentName?: string;
   base64?: string;
+  replyTo?: string;
 }
 
 export async function sendMail(data: MailData) {
-  const SMTP_FROM = process.env.SMTP_FROM;
-  const SMTP_PASS = process.env.SMTP_PASS;
+  const SMTP_FROM = process.env.SMTP_FROM?.trim();
+  // Gmail app passwords are often stored with spaces; strip them for auth.
+  const SMTP_PASS = process.env.SMTP_PASS?.replace(/\s+/g, "").trim();
 
-  // Create transporter with Gmail service
-  // When using service: "Gmail", nodemailer automatically handles host and port
+  if (!SMTP_FROM || !SMTP_PASS) {
+    throw new Error(
+      "Missing SMTP_FROM or SMTP_PASS. Add them to .env and restart the server."
+    );
+  }
+
+  if (SMTP_PASS.length !== 16) {
+    throw new Error(
+      "SMTP_PASS must be a 16-character Gmail App Password (spaces are ok)."
+    );
+  }
+
   const transporter = nodemailer.createTransport({
-    service: "Gmail",
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
     auth: {
       user: SMTP_FROM,
-      pass: SMTP_PASS, // This should be a Gmail App Password, not your regular password
+      pass: SMTP_PASS,
     },
   });
 
-  // Verify transporter configuration
   try {
     await transporter.verify();
-    console.log("SMTP server is ready to send emails");
   } catch (error) {
     console.error("SMTP verification failed:", error);
     throw new Error(
-      "Failed to connect to Gmail SMTP server. Please check your credentials."
+      "Failed to connect to Gmail SMTP. Check SMTP_FROM and the 16-digit App Password."
     );
   }
 
@@ -44,9 +56,12 @@ export async function sendMail(data: MailData) {
   };
 
   try {
-    let attachments: any[] = [];
+    const attachments: {
+      filename: string;
+      content: Buffer;
+      cid?: string;
+    }[] = [];
 
-    // Handle file attachments if attachmentPath is provided
     if (data.attachmentPath && data.attachmentPath !== "") {
       const filePath = process.env.BASE_PATH
         ? `${process.env.BASE_PATH}${data.attachmentPath}`
@@ -57,36 +72,30 @@ export async function sendMail(data: MailData) {
         content: fs.readFileSync(filePath),
         cid: "merchant-logo",
       });
-
-      // Replace cid in HTML if needed
-      data.html = data.html.replace("cid:merchant-logo", "cid:merchant-logo");
     }
 
-    // Handle base64 attachments (PDFs, etc.)
     if (data.base64 && data.base64 !== "") {
-      const base64Buffer = base64ToBuffer(data.base64);
       attachments.push({
         filename: "receipt.pdf",
-        content: base64Buffer,
+        content: base64ToBuffer(data.base64),
       });
     }
 
-    // Prepare email options
     const mailOptions = {
-      from: SMTP_FROM,
+      from: `"Muhammad Altaf" <${SMTP_FROM}>`,
       to: Array.isArray(data.to) ? data.to.join(", ") : data.to,
       subject: data.subject,
       html: data.html,
+      replyTo: data.replyTo,
       attachments: attachments.length > 0 ? attachments : undefined,
-      headers: headers,
+      headers,
     };
 
-    // Send email
     const response = await transporter.sendMail(mailOptions);
     console.log("Email sent successfully:", response.messageId);
     return response;
   } catch (error) {
     console.error("Error sending email:", error);
-    throw error; // Re-throw to allow API route to handle it
+    throw error;
   }
 }
