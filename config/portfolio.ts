@@ -28,7 +28,7 @@ export const portfolioConfig = {
     github: "https://github.com/yourusername",
     linkedin: "https://linkedin.com/in/yourusername",
     email: "your.email@example.com",
-    resume: "/resume.pdf",
+    resume: "/Muhammad_Altaf_Resume.pdf",
     twitter: "https://twitter.com/yourusername",
   },
   

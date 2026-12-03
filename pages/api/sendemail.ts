@@ -85,10 +85,11 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 
     // Send email to yourself
     await sendMail({
-      to: "akaltaf610@gmail.com", // Your email
+      to: process.env.SMTP_FROM || "akaltaf610@gmail.com",
       subject: `Portfolio Contact: ${subject}`,
       html: htmlContent,
       base64: "",
+      replyTo: email,
     });
 
     // Send confirmation email to sender
@@ -121,7 +122,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
             </p>
             <p style="font-size: 16px; line-height: 1.6; color: #333;">
               Best regards,<br>
-              <strong>Altaf</strong>
+              <strong>Muhammad Altaf</strong>
             </p>
           </div>
           
@@ -151,7 +152,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
       error instanceof Error ? error.message : "Internal server error";
     res.status(500).json({
       message: "Failed to send email",
-      error: "Internal server error",
+      error: errorMessage,
       success: false,
     });
   }
